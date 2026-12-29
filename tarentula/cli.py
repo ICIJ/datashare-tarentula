@@ -11,7 +11,11 @@ from tarentula.tag_cleaning_by_query import TagsCleanerByQuery
 from tarentula.tagging import Tagger
 from tarentula.tagging_by_query import TaggerByQuery
 from tarentula.download import Download
-from tarentula.export_by_query import ExportByQuery
+from tarentula.export_by_query import (
+    DEFAULT_DOCUMENT_SOURCE,
+    DEFAULT_NAMED_ENTITY_SOURCE,
+    ExportByQuery,
+)
 from tarentula.count import Count
 from tarentula.aggregate import AggCount, GeneralStats, DateHistogram, NumUnique
 from tarentula import __version__
@@ -186,8 +190,10 @@ def download(**options):
 @click.option('--cookies', help='Key/value pair to add a cookie to each request to the API. You can separate'
                                 ' semicolons: key1=val1;key2=val2;...', default='')
 @click.option('--scroll', help='Scroll duration', default=None)
-@click.option('--source', help='A comma-separated list of field to include in the export',
-              default='contentType,contentLength:0,extractionDate,path')
+@click.option('--source', help='A comma-separated list of fields to include in the export. Default depends on'
+                               f' --type (document fields: {DEFAULT_DOCUMENT_SOURCE};'
+                               f' named-entity fields: {DEFAULT_NAMED_ENTITY_SOURCE}).',
+              default=None)
 @click.option('--sort-by', help='Field to use to sort results', default='_score')
 @click.option('--order-by', help='Order to use to sort results', default='desc',
               type=click.Choice(['asc', 'desc']))

@@ -13,6 +13,14 @@ from tarentula.datashare_client import DatashareClient, elasticsearch_reason
 from tarentula.logger import logger
 
 
+DEFAULT_DOCUMENT_SOURCE = 'contentType,contentLength:0,extractionDate,path'
+DEFAULT_NAMED_ENTITY_SOURCE = 'mention,mentionNorm,language,category'
+DEFAULT_SOURCE_BY_TYPE = {
+    'Document': DEFAULT_DOCUMENT_SOURCE,
+    'NamedEntity': DEFAULT_NAMED_ENTITY_SOURCE,
+}
+
+
 class ExportByQuery(Command):
     def __init__(self,
                  datashare_url: str = 'http://localhost:8080',
@@ -24,7 +32,7 @@ class ExportByQuery(Command):
                  apikey: str = None,
                  elasticsearch_url: str = None,
                  scroll: str = None,
-                 source: str = 'contentType,contentLength:0,extractionDate,path',
+                 source: str = None,
                  size: int = 1000,
                  from_: int = 0,
                  limit: int = 0,
@@ -44,7 +52,7 @@ class ExportByQuery(Command):
         self.traceback = traceback
         self.progressbar = progressbar
         self.scroll = scroll
-        self.source = source
+        self.source = DEFAULT_SOURCE_BY_TYPE.get(self.type, DEFAULT_DOCUMENT_SOURCE) if source is None else source
         self.size = size
         self.from_ = from_
         self.limit = limit
